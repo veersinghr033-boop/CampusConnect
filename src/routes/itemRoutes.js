@@ -23,7 +23,6 @@ router.patch('/:id', protect, uploadItemImages, updateItem);
 router.patch('/:id/status', protect, updateItemStatus);
 router.delete('/:id', protect, deleteItem);
 
-// Nested claim endpoints on an item
 router.post('/:itemId/claims', protect, uploadProofImages, createClaim);
 router.get('/:itemId/claims', protect, getItemClaims);
 

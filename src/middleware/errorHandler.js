@@ -22,13 +22,11 @@ function errorHandler(err, _req, res, _next) {
   let message = err.message || 'Internal Server Error';
   let details = err.details || null;
 
-  // Mongoose invalid ObjectId
   if (err.name === 'CastError') {
     statusCode = 400;
     message = `Invalid ${err.path}: ${err.value}`;
   }
 
-  // Mongoose validation error
   if (err.name === 'ValidationError') {
     statusCode = 400;
     const fieldErrors = Object.values(err.errors).map((e) => e.message);
@@ -36,7 +34,6 @@ function errorHandler(err, _req, res, _next) {
     details = fieldErrors;
   }
 
-  // MongoDB duplicate key
   if (err.code === 11000) {
     statusCode = 409;
     const keys = Object.keys(err.keyPattern || {});
@@ -45,7 +42,6 @@ function errorHandler(err, _req, res, _next) {
       : 'Duplicate record exists';
   }
 
-  // Multer upload errors
   if (err.name === 'MulterError') {
     statusCode = 400;
     if (err.code === 'LIMIT_FILE_SIZE') {
@@ -57,7 +53,6 @@ function errorHandler(err, _req, res, _next) {
     }
   }
 
-  // JWT errors
   if (err.name === 'JsonWebTokenError') {
     statusCode = 401;
     message = 'Invalid authentication token';

@@ -77,7 +77,7 @@ const claimSchema = new mongoose.Schema(
   }
 );
 
-// Prevent duplicate pending claims by the same user for the same item
+
 claimSchema.index(
   { item: 1, claimant: 1 },
   {

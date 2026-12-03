@@ -10,12 +10,6 @@ if (isCloudinaryConfigured()) {
   });
 }
 
-/**
- * Uploads an in-memory file buffer (from Multer) to Cloudinary.
- * @param {Buffer} buffer
- * @param {object} options
- * @returns {Promise<{url: string, publicId: string, width?: number, height?: number, format?: string}>}
- */
 function uploadBufferToCloudinary(buffer, options = {}) {
   if (!isCloudinaryConfigured()) {
     const err = new Error(
@@ -51,22 +45,11 @@ function uploadBufferToCloudinary(buffer, options = {}) {
   });
 }
 
-/**
- * Deletes an image from Cloudinary by its publicId.
- * Fails softly by default so cleanup errors do not crash request flows.
- * @param {string} publicId
- */
 async function deleteFromCloudinary(publicId) {
   if (!publicId || !isCloudinaryConfigured()) return null;
   return cloudinary.uploader.destroy(publicId, { resource_type: 'image' });
 }
 
-/**
- * Uploads multiple Multer file objects to Cloudinary.
- * Rolls back already-uploaded images if any upload fails.
- * @param {Array<{buffer: Buffer}>} files
- * @param {string} subfolder
- */
 async function uploadManyToCloudinary(files = [], subfolder = 'items') {
   if (!files || files.length === 0) return [];
 
@@ -80,7 +63,6 @@ async function uploadManyToCloudinary(files = [], subfolder = 'items') {
     }
     return uploaded;
   } catch (err) {
-    // Roll back partial uploads if a subsequent file fails
     await Promise.allSettled(
       uploaded.map((img) => deleteFromCloudinary(img.publicId))
     );

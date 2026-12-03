@@ -9,7 +9,7 @@ const ALLOWED_MIME_TYPES = new Set([
   'image/gif',
 ]);
 
-const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
+const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024;
 
 const storage = multer.memoryStorage();
 

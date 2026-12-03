@@ -16,10 +16,6 @@ function parsePagination(query) {
   return { page, limit, skip: (page - 1) * limit };
 }
 
-/**
- * POST /api/items
- * Report a lost or found item with optional Cloudinary image uploads.
- */
 const createItem = asyncHandler(async (req, res) => {
   const {
     reportType,
@@ -83,10 +79,6 @@ const createItem = asyncHandler(async (req, res) => {
   }
 });
 
-/**
- * GET /api/items
- * Search, filter, sort, and paginate reported items.
- */
 const getItems = asyncHandler(async (req, res) => {
   const {
     q,
@@ -185,10 +177,6 @@ const getItems = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * GET /api/items/my
- * List all items reported by the currently authenticated user, with claim counts.
- */
 const getMyItems = asyncHandler(async (req, res) => {
   const { page, limit, skip } = parsePagination(req.query);
   const filter = { reportedBy: req.user._id };
@@ -250,10 +238,6 @@ const getMyItems = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * GET /api/items/:id
- * Fetch single item report details.
- */
 const getItemById = asyncHandler(async (req, res) => {
   const item = await Item.findById(req.params.id).populate(
     'reportedBy',
@@ -286,10 +270,6 @@ const getItemById = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * PATCH /api/items/:id
- * Update an item report (owner or admin). Supports adding/removing images.
- */
 const updateItem = asyncHandler(async (req, res) => {
   const item = await Item.findById(req.params.id);
   if (!item) {
@@ -330,7 +310,6 @@ const updateItem = asyncHandler(async (req, res) => {
     item.date = parsedDate;
   }
 
-  // Handle removal of existing images by publicId
   let removePublicIds = [];
   if (req.body.removePublicIds) {
     if (Array.isArray(req.body.removePublicIds)) {
@@ -395,10 +374,6 @@ const updateItem = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * PATCH /api/items/:id/status
- * Update item status (e.g. open -> resolved) by reporter or admin.
- */
 const updateItemStatus = asyncHandler(async (req, res) => {
   const { status } = req.body;
   if (!status || !ITEM_STATUSES.includes(status) || status === 'removed') {
@@ -433,10 +408,6 @@ const updateItemStatus = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * DELETE /api/items/:id
- * Delete an item report (owner or admin) along with its Cloudinary images and claims.
- */
 const deleteItem = asyncHandler(async (req, res) => {
   const item = await Item.findById(req.params.id);
   if (!item) {

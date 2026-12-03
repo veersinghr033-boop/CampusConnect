@@ -10,10 +10,6 @@ function parsePagination(query) {
   return { page, limit, skip: (page - 1) * limit };
 }
 
-/**
- * GET /api/admin/stats
- * Aggregate overview metrics for the admin dashboard.
- */
 const getDashboardStats = asyncHandler(async (_req, res) => {
   const [
     totalItems,
@@ -65,10 +61,6 @@ const getDashboardStats = asyncHandler(async (_req, res) => {
   });
 });
 
-/**
- * GET /api/admin/items
- * List all item reports (including removed) for moderation.
- */
 const getAllReports = asyncHandler(async (req, res) => {
   const { reportType, status, isRemoved, search } = req.query;
   const filter = {};
@@ -110,10 +102,6 @@ const getAllReports = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * GET /api/admin/claims
- * View all claims for verification and review.
- */
 const getAllClaims = asyncHandler(async (req, res) => {
   const { status, itemId } = req.query;
   const filter = {};
@@ -152,11 +140,6 @@ const getAllClaims = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * PATCH /api/admin/claims/:id/review
- * Verify a claim (approve or reject). Approving marks the item as claimed
- * and automatically rejects competing pending claims on the same item.
- */
 const reviewClaim = asyncHandler(async (req, res) => {
   const { decision, adminNotes } = req.body;
 
@@ -234,10 +217,6 @@ const reviewClaim = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * PATCH /api/admin/items/:id/remove
- * Soft-remove an inappropriate listing with an audit trail.
- */
 const removeInappropriateItem = asyncHandler(async (req, res) => {
   const { reason } = req.body;
   const item = await Item.findById(req.params.id);
@@ -255,7 +234,6 @@ const removeInappropriateItem = asyncHandler(async (req, res) => {
   };
   await item.save();
 
-  // Reject any pending claims on the removed listing
   await Claim.updateMany(
     { item: item._id, status: 'pending' },
     {
@@ -275,10 +253,6 @@ const removeInappropriateItem = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * PATCH /api/admin/items/:id/restore
- * Restore a previously soft-removed listing.
- */
 const restoreItem = asyncHandler(async (req, res) => {
   const item = await Item.findById(req.params.id);
   if (!item) {
@@ -301,10 +275,6 @@ const restoreItem = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * DELETE /api/admin/items/:id
- * Permanently delete a listing, its claims, and its Cloudinary assets.
- */
 const permanentlyDeleteItem = asyncHandler(async (req, res) => {
   const item = await Item.findById(req.params.id);
   if (!item) {
@@ -334,10 +304,6 @@ const permanentlyDeleteItem = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * GET /api/admin/users
- * List users for admin management.
- */
 const getUsers = asyncHandler(async (req, res) => {
   const { role, isActive, search } = req.query;
   const filter = {};
@@ -371,10 +337,6 @@ const getUsers = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * PATCH /api/admin/users/:id
- * Activate/deactivate user account or update role.
- */
 const updateUser = asyncHandler(async (req, res) => {
   const { isActive, role } = req.body;
   const user = await User.findById(req.params.id);

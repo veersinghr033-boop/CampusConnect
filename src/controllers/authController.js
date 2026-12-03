@@ -8,10 +8,6 @@ const {
 
 const SELF_REGISTER_ROLES = new Set(['student', 'faculty']);
 
-/**
- * POST /api/auth/register
- * Register a student or faculty account.
- */
 const register = asyncHandler(async (req, res) => {
   const { name, email, password, role, campusId, department, phone } = req.body;
 
@@ -54,10 +50,6 @@ const register = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * POST /api/auth/login
- * Authenticate user and issue JWT.
- */
 const login = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
 
@@ -92,10 +84,6 @@ const login = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * GET /api/auth/me
- * Return the authenticated user's profile.
- */
 const getMe = asyncHandler(async (req, res) => {
   res.json({
     success: true,
@@ -103,10 +91,6 @@ const getMe = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * PATCH /api/auth/me
- * Update current user's profile details and optional avatar.
- */
 const updateProfile = asyncHandler(async (req, res) => {
   const { name, campusId, department, phone } = req.body;
   const user = await User.findById(req.user._id);

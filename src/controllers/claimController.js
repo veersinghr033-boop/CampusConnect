@@ -6,10 +6,6 @@ const {
   deleteFromCloudinary,
 } = require('../config/cloudinary');
 
-/**
- * POST /api/claims  OR  POST /api/items/:itemId/claims
- * Submit a claim for a reported item with proof description and optional proof images.
- */
 const createClaim = asyncHandler(async (req, res) => {
   const itemId = req.params.itemId || req.body.itemId;
   const { proofDescription, contactPhone } = req.body;
@@ -97,10 +93,6 @@ const createClaim = asyncHandler(async (req, res) => {
   }
 });
 
-/**
- * GET /api/claims/my
- * Track claims submitted by the authenticated user.
- */
 const getMyClaims = asyncHandler(async (req, res) => {
   const filter = { claimant: req.user._id };
   if (req.query.status) {
@@ -122,10 +114,6 @@ const getMyClaims = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * GET /api/items/:itemId/claims
- * View claims on a specific item (allowed for item reporter or admin).
- */
 const getItemClaims = asyncHandler(async (req, res) => {
   const item = await Item.findById(req.params.itemId);
   if (!item) {
@@ -149,10 +137,6 @@ const getItemClaims = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * PATCH /api/claims/:id/withdraw
- * Withdraw a pending claim submitted by the current user.
- */
 const withdrawClaim = asyncHandler(async (req, res) => {
   const claim = await Claim.findById(req.params.id);
   if (!claim) {
